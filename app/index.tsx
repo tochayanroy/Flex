@@ -3,9 +3,16 @@ import { StyleSheet, View } from 'react-native'
 
 const index = () => {
   return (
-    <View style={styles.container}>
-      <View style={styles.box1}></View>
-      <View style={styles.box2}></View>
+    <View style={styles.parent}>
+      <View style={styles.child1}>
+        <View style={styles.myChild1}></View>
+        <View style={styles.myChild2}></View>
+      </View>
+      <View style={styles.child2}></View>
+      <View style={styles.child3}>
+        <View style={styles.sisterChild1}></View>
+        <View style={styles.sisterChild2}></View>
+      </View>
     </View>
   )
 }
@@ -13,22 +20,46 @@ const index = () => {
 export default index
 
 const styles = StyleSheet.create({
-  container: {
+  parent: {
     flex: 1,
-    gap: 20,
-    flexDirection: 'column',
-    alignItems: 'center',
-    justifyContent:'flex-end'
+    backgroundColor: 'green',
+    flexDirection: 'column'
+  },
+
+
+  child1: {
+    backgroundColor: 'red',
+    flex: 2
+  },
+  child2: {
+    backgroundColor: 'blue',
+    flex: 2
+  },
+  child3: {
+    backgroundColor: 'black',
+    flex: 3,
+    flexDirection:'row'
+  },
+
+
+  myChild1: {
+    flex: 1,
+    backgroundColor: 'yellow'
+  },
+  myChild2: {
+    flex: 1,
+    backgroundColor: 'white'
 
   },
-  box1: {
-    height: 60,
-    width: 100,
-    backgroundColor: 'red',
+
+
+
+  sisterChild1: {
+    flex: 1,
+    backgroundColor: 'red'
   },
-  box2: {
-    height: 100,
-    width: 60,
-    backgroundColor: 'blue'
+  sisterChild2: {
+    flex: 1,
+    backgroundColor: 'pink'
   }
 })
